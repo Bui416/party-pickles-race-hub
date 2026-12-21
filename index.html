@@ -78,18 +78,19 @@
     .frame-right { right: 0; }
     .frame-bottom { bottom: 0; }
     a { color: inherit; }
-    html { scroll-padding-top: 84px; --cp-pickle-shadow: var(--cp-text); --cp-pickle-sheen: var(--cp-surface); }
+    html { scroll-padding-top: 136px; --cp-pickle-shadow: var(--cp-text); --cp-pickle-sheen: var(--cp-surface); }
     html[data-theme="dark"] { --cp-pickle-shadow: var(--cp-surface); --cp-pickle-sheen: var(--cp-text); }
     .wrap { max-width: 1160px; padding: 0 28px; margin: auto; }
     main, footer { position: relative; z-index: 1; background: var(--cp-bg); }
     header { position: sticky; top: 0; z-index: 2; background: var(--cp-surface); border-bottom: 1px solid var(--cp-border); }
-    .top { min-height: 72px; display: grid; grid-template: "brand tabs mascot" 1fr / auto minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
-    .brand { grid-area: brand; display: flex; align-items: center; gap: 12px; }
-    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-bg-elevated); color: var(--cp-text); font-size: 15px; font-weight: 850; letter-spacing: -.03em; }
+    .top { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-bg-elevated); color: var(--cp-text); font-size: 15px; font-weight: 850; letter-spacing: -.03em; }
     .brand-name { display: block; font-size: 14px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
     .brand-caption { font-size: 11px; letter-spacing: .12em; font-weight: 700; color: var(--cp-text-muted); text-transform: uppercase; }
-    .race-tabs { grid-area: tabs; display: flex; align-self: stretch; justify-self: end; min-width: 0; max-width: 100%; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
-    .race-tab { flex: 0 0 auto; padding: 8px 12px; border-bottom: 3px solid transparent; border-radius: 0; background: var(--cp-surface); color: var(--cp-text-muted); font-size: 13px; white-space: nowrap; }
+    .race-tab-strip { border-top: 1px solid var(--cp-border); }
+    .race-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+    .race-tab { flex: 1 0 auto; padding: 8px 12px; border-bottom: 3px solid transparent; border-radius: 0; background: var(--cp-surface); color: var(--cp-text-muted); font-size: 13px; white-space: nowrap; }
     .race-tab:hover { background: var(--cp-surface-soft); color: var(--cp-text); }
     .race-tab[aria-selected="true"] { border-color: var(--cp-accent); background: var(--cp-accent-soft); color: var(--cp-accent); }
     .race-tab:focus-visible { outline-offset: -3px; }
@@ -149,11 +150,11 @@
     .date-field { max-width: 230px; }
     button { min-height: 44px; border: 0; border-radius: 10px; padding: 10px 20px; background: var(--cp-accent); color: var(--cp-accent-fg); font: inherit; font-weight: 700; cursor: pointer; }
     button:hover { background: var(--cp-accent-hover); }
-    .header-mascot { grid-area: mascot; position: relative; }
+    .header-mascot { flex: none; position: relative; }
     .header-pickle { display: grid; place-items: center; width: 48px; height: 48px; padding: 4px; border: 1px solid var(--cp-hero-rule); background: var(--cp-hero-field); }
     .header-pickle:hover { background: var(--cp-hero-base); }
     .header-pickle svg { width: 100%; height: 100%; }
-    .header-pickle-status { position: absolute; top: calc(100% + 4px); right: 0; width: max-content; max-width: 180px; font-size: 13px; }
+    .header-pickle-status { position: absolute; top: calc(100% + 4px); right: 0; width: max-content; max-width: 180px; font-size: 13px; pointer-events: none; }
     .header-pickle-status:not(:empty) { padding: 4px 8px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-surface); }
     .pickle-reaction { display: block; width: 100%; padding: 0; border-radius: 0; background: none; }
     .pickle-reaction:hover { background: var(--cp-hero-field); }
@@ -210,13 +211,9 @@
       h1 span { color: color-mix(in srgb, var(--cp-success) 55%, var(--cp-hero-ink)); }
       .pickle-reaction:hover { background: color-mix(in srgb, var(--cp-hero-field) 94%, var(--cp-hero-ink)); }
     }
-    @media (max-width: 1060px) {
-      html { scroll-padding-top: 120px; }
-      .top { grid-template: "brand mascot" auto "tabs tabs" auto / minmax(0, 1fr) auto; gap: 4px 12px; padding-block: 8px 0; }
-      .race-tabs { justify-self: stretch; }
-    }
     @media (max-width: 650px) {
       .wrap { padding-inline: 12px; }
+      .top { min-height: 64px; }
       .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
       .search-panel, .demo { padding: 16px; }
       .demo-race summary { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; }
@@ -281,18 +278,22 @@
         <span class="brand-mark" aria-hidden="true">PP</span>
         <div><span class="brand-name">The Party Pickles</span><span class="brand-caption">Team race hub</span></div>
       </div>
-      <div class="race-tabs" role="tablist" aria-label="Race hub sections">
-        <button class="race-tab" type="button" role="tab" id="tab-find-a-race" aria-controls="race-search" aria-selected="true">Find a race</button>
-        <button class="race-tab" type="button" role="tab" id="tab-race-archive" aria-controls="race-archive" aria-selected="false" tabindex="-1">Race Archive</button>
-        <button class="race-tab" type="button" role="tab" id="tab-timing-archive" aria-controls="timing-archive-panel" aria-selected="false" tabindex="-1">B2 on Live-Timing</button>
-        <button class="race-tab" type="button" role="tab" id="tab-on-the-mountain" aria-controls="on-the-mountain" aria-selected="false" tabindex="-1">On the Mountain</button>
-        <button class="race-tab" type="button" role="tab" id="tab-results-board" aria-controls="results-board" aria-selected="false" tabindex="-1">From the results board</button>
-      </div>
       <div class="header-mascot">
         <button class="header-pickle" type="button" data-pickle-fart aria-label="Play mascot fart sound" title="Play mascot fart sound">
           <svg viewBox="-61 -99 124 173" aria-hidden="true" focusable="false"><use href="#party-pickle"/></svg>
         </button>
         <span class="header-pickle-status" role="status"></span>
+      </div>
+    </div>
+    <div class="race-tab-strip">
+      <div class="wrap">
+        <div class="race-tabs" role="tablist" aria-label="Race hub sections">
+          <button class="race-tab" type="button" role="tab" id="tab-find-a-race" aria-controls="race-search" aria-selected="true">Find a race</button>
+          <button class="race-tab" type="button" role="tab" id="tab-race-archive" aria-controls="race-archive" aria-selected="false" tabindex="-1">Race Archive</button>
+          <button class="race-tab" type="button" role="tab" id="tab-timing-archive" aria-controls="timing-archive-panel" aria-selected="false" tabindex="-1">B2 on Live-Timing</button>
+          <button class="race-tab" type="button" role="tab" id="tab-on-the-mountain" aria-controls="on-the-mountain" aria-selected="false" tabindex="-1">On the Mountain</button>
+          <button class="race-tab" type="button" role="tab" id="tab-results-board" aria-controls="results-board" aria-selected="false" tabindex="-1">From the results board</button>
+        </div>
       </div>
     </div>
   </header>
