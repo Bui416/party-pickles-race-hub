@@ -78,7 +78,7 @@
     .frame-right { right: 0; }
     .frame-bottom { bottom: 0; }
     a { color: inherit; }
-    html { scroll-padding-top: 136px; --cp-pickle-shadow: var(--cp-text); --cp-pickle-sheen: var(--cp-surface); }
+    html { scroll-padding-top: 160px; --cp-pickle-shadow: var(--cp-text); --cp-pickle-sheen: var(--cp-surface); }
     html[data-theme="dark"] { --cp-pickle-shadow: var(--cp-surface); --cp-pickle-sheen: var(--cp-text); }
     .wrap { max-width: 1160px; padding: 0 28px; margin: auto; }
     main, footer { position: relative; z-index: 1; background: var(--cp-bg); }
@@ -88,12 +88,13 @@
     .brand-mark { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-bg-elevated); color: var(--cp-text); font-size: 15px; font-weight: 850; letter-spacing: -.03em; }
     .brand-name { display: block; font-size: 14px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
     .brand-caption { font-size: 11px; letter-spacing: .12em; font-weight: 700; color: var(--cp-text-muted); text-transform: uppercase; }
-    .race-tab-strip { border-top: 1px solid var(--cp-border); }
-    .race-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
-    .race-tab { flex: 1 0 auto; padding: 8px 12px; border-bottom: 3px solid transparent; border-radius: 0; background: var(--cp-surface); color: var(--cp-text-muted); font-size: 13px; white-space: nowrap; }
-    .race-tab:hover { background: var(--cp-surface-soft); color: var(--cp-text); }
-    .race-tab[aria-selected="true"] { border-color: var(--cp-accent); background: var(--cp-accent-soft); color: var(--cp-accent); }
-    .race-tab:focus-visible { outline-offset: -3px; }
+    .race-tab-strip { padding-block: 8px; border-top: 1px solid var(--cp-border); }
+    .race-tabs { display: flex; gap: 8px; padding: 8px; border: 1px solid var(--cp-border-strong); border-radius: 12px; background: var(--cp-pickle-shadow); overflow-x: auto; scrollbar-width: thin; }
+    .race-tab { flex: 1 0 auto; padding: 8px 16px; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-pickle-shadow); color: var(--cp-pickle-sheen); font-size: 13px; white-space: nowrap; }
+    .race-tab:hover { border-color: var(--cp-pickle-sheen); background: var(--cp-pickle-shadow); }
+    .race-tab[aria-selected="true"] { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+    .race-tab:focus-visible { outline-color: var(--cp-pickle-sheen); outline-offset: -4px; }
+    .race-tab[aria-selected="true"]:focus-visible { outline-color: var(--cp-accent-fg); }
     .hero, .header-pickle {
       --cp-hero-base: var(--cp-pickle-shadow);
       --cp-hero-ink: var(--cp-pickle-sheen);
