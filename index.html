@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Party Pickles of Craigleith | Race Hub</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body { --pickle-edge: 24px; position: relative; min-height: 100vh; margin: 0; padding: var(--pickle-edge); background: var(--cp-bg); color: var(--cp-text); font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5; }
+    .pickle-frame { position: absolute; inset: 0; display: grid; grid-template: var(--pickle-edge) minmax(0, 1fr) var(--pickle-edge) / var(--pickle-edge) minmax(0, 1fr) var(--pickle-edge); pointer-events: none; }
+    .pickle-frame svg { display: block; width: 100%; height: 100%; background: color-mix(in srgb, var(--cp-success) 6%, var(--cp-bg)); }
+    .pickle-frame svg > rect { opacity: .58; }
+    .frame-top { grid-area: 1 / 1 / 2 / -1; }
+    .frame-left { grid-area: 2 / 1 / 3 / 2; }
+    .frame-right { grid-area: 2 / 3 / 3 / 4; }
+    .frame-bottom { grid-area: 3 / 1 / 4 / -1; }
+    a { color: inherit; }
+    html { scroll-padding-top: 84px; }
+    .wrap { max-width: 1160px; padding: 0 28px; margin: auto; }
+    header { position: sticky; top: 0; z-index: 1; background: var(--cp-surface); border-bottom: 1px solid var(--cp-border); }
+    .top { min-height: 72px; display: grid; grid-template: "brand tabs mascot" 1fr / auto minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
+    .brand { grid-area: brand; display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-bg-elevated); color: var(--cp-text); font-size: 15px; font-weight: 850; letter-spacing: -.03em; }
+    .brand-name { display: block; font-size: 14px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+    .brand-caption { font-size: 11px; letter-spacing: .12em; font-weight: 700; color: var(--cp-text-muted); text-transform: uppercase; }
+    .race-tabs { grid-area: tabs; display: flex; align-self: stretch; justify-self: end; max-width: 100%; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+    .race-tab { flex: 0 0 auto; padding: 8px 12px; border-bottom: 3px solid transparent; border-radius: 0; background: var(--cp-surface); color: var(--cp-text-muted); font-size: 13px; white-space: nowrap; }
+    .race-tab:hover { background: var(--cp-surface-soft); color: var(--cp-text); }
+    .race-tab[aria-selected="true"] { border-color: var(--cp-accent); background: var(--cp-accent-soft); color: var(--cp-accent); }
+    .race-tab:focus-visible { outline-offset: -3px; }
+    .hero, .header-pickle {
+      --cp-hero-base: light-dark(var(--cp-text), var(--cp-surface));
+      --cp-hero-ink: light-dark(var(--cp-surface), var(--cp-text));
+      --cp-hero-quiet: color-mix(in srgb, var(--cp-hero-ink) 76%, var(--cp-hero-base));
+      --cp-hero-rule: color-mix(in srgb, var(--cp-hero-ink) 26%, var(--cp-hero-base));
+      --cp-hero-field: color-mix(in srgb, var(--cp-success) 17%, var(--cp-hero-base));
+    }
+    .hero {
+      border-bottom: 1px solid var(--cp-hero-rule);
+      background: color-mix(in srgb, var(--cp-success) 7%, var(--cp-hero-base));
+      color: var(--cp-hero-ink);
+    }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: clamp(24px, 5vw, 56px); padding-block: clamp(32px, 6vw, 64px); }
+    .eyebrow { color: var(--cp-accent); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .team-kicker { display: flex; align-items: center; gap: 8px; color: var(--cp-hero-quiet); }
+    .race-bib { border: 1px solid var(--cp-hero-rule); border-radius: 6px; padding: 4px 8px; background: var(--cp-hero-field); color: var(--cp-hero-ink); }
+    h1 { font-size: clamp(40px, 6.6vw, 80px); font-weight: 850; letter-spacing: -.055em; line-height: .96; margin: 20px 0 16px; text-transform: uppercase; }
+    h1 span { display: block; margin-top: 12px; color: color-mix(in srgb, var(--cp-success) 55%, var(--cp-hero-ink)); font-size: clamp(16px, 2vw, 23px); font-weight: 700; line-height: 1.2; letter-spacing: .1em; }
+    .intro { max-width: 390px; margin: 0; color: var(--cp-hero-quiet); font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .hero-actions a { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 16px; border: 1px solid var(--cp-hero-rule); border-radius: 10px; background: var(--cp-hero-base); font-weight: 700; text-decoration: none; }
+    .hero-actions a:hover { background: var(--cp-hero-field); }
+    .hero-actions a:focus-visible, .dance-replay:focus-visible { outline-color: var(--cp-hero-ink); }
+    .hero-actions .primary-action { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+    .hero-actions .primary-action:hover { background: var(--cp-accent-hover); }
+    .hero-scene { margin: 0; overflow: hidden; border: 1px solid var(--cp-hero-rule); border-radius: 16px; background: var(--cp-hero-field); }
+    .scene-label, .hero-scene figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 8px 16px; }
+    .scene-label { padding-block: 12px; color: var(--cp-hero-quiet); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-art { display: block; width: 100%; height: auto; }
+    .hero-scene figcaption { min-height: 61px; border-top: 1px solid var(--cp-hero-rule); background: var(--cp-hero-base); color: var(--cp-hero-ink); font-size: 13px; }
+    .hero-scene figcaption strong { font-weight: 700; letter-spacing: .04em; }
+    .pickle-sound-status { display: block; color: var(--cp-hero-quiet); font-size: 12px; }
+    .pickle-dancer { transform-box: fill-box; transform-origin: center 85%; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pickle-dancer { animation: pickle-shuffle 1.4s ease-in-out 2 both; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dance-replay { display: none; }
+    }
+    @keyframes pickle-shuffle {
+      0%, 50%, 100% { transform: none; }
+      25% { transform: translate(-9px, -6px) rotate(-8deg); }
+      75% { transform: translate(9px, -6px) rotate(8deg); }
+    }
+    .race-dashboard { padding-block: 32px 48px; }
+    .snapshot-note { margin: 0 0 16px; padding: 8px 12px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-surface); color: var(--cp-text-muted); font-size: 13px; }
+    .search-panel { padding: 20px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+    .search-panel h2 { margin: 0 0 16px; }
+    .filters { display: flex; gap: 16px; align-items: end; }
+    .field { flex: 1; }
+    label { display: block; margin-bottom: 8px; color: var(--cp-text-muted); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    input { width: 100%; min-height: 44px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-bg-elevated); color: var(--cp-text); font: inherit; padding: 9px 12px; }
+    input:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible, [role="tabpanel"]:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 2px; }
+    .date-field { max-width: 230px; }
+    button { min-height: 44px; border: 0; border-radius: 10px; padding: 10px 20px; background: var(--cp-accent); color: var(--cp-accent-fg); font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: var(--cp-accent-hover); }
+    .header-mascot { grid-area: mascot; position: relative; }
+    .header-pickle { display: grid; place-items: center; width: 48px; height: 48px; padding: 4px; border: 1px solid var(--cp-hero-rule); background: var(--cp-hero-field); }
+    .header-pickle:hover { background: var(--cp-hero-base); }
+    .header-pickle svg { width: 100%; height: 100%; }
+    .header-pickle-status { position: absolute; top: calc(100% + 4px); right: 0; width: max-content; max-width: 180px; font-size: 13px; }
+    .header-pickle-status:not(:empty) { padding: 4px 8px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-surface); }
+    .pickle-reaction { display: block; width: 100%; padding: 0; border-radius: 0; background: none; }
+    .pickle-reaction:hover { background: color-mix(in srgb, var(--cp-hero-field) 94%, var(--cp-hero-ink)); }
+    .pickle-reaction:focus-visible { outline-color: var(--cp-hero-ink); outline-offset: -4px; }
+    .dance-replay { border: 1px solid var(--cp-hero-rule); padding: 8px 12px; background: var(--cp-hero-base); color: var(--cp-hero-ink); font-size: 13px; }
+    .dance-replay:hover { background: var(--cp-hero-field); }
+    .helper { margin: 10px 2px 0; color: var(--cp-text-soft); font-size: 13px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
+    h2 { font-size: 23px; letter-spacing: -.035em; margin: 4px 0; }
+    .section-heading p { color: var(--cp-text-muted); font-size: 14px; margin: 0; }
+    .source-link { color: var(--cp-accent); font-weight: 650; white-space: nowrap; text-decoration: none; font-size: 13px; }
+    .source-link:hover, .race-link:hover { text-decoration: underline; }
+    .results { overflow: hidden; background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; }
+    .race { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(120px, .55fr) 120px; align-items: center; gap: 20px; padding: 18px 22px; border-bottom: 1px solid var(--cp-border); }
+    .race:last-child { border-bottom: 0; }
+    .race-date { color: var(--cp-text-muted); font-size: 13px; font-weight: 650; }
+    .race-link { color: var(--cp-text); font-weight: 700; text-decoration: none; }
+    .meta { color: var(--cp-text-muted); font-size: 13px; overflow-wrap: anywhere; }
+    .badge { display: inline-block; padding: 5px 9px; border-radius: 6px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 11px; font-weight: 700; text-align: center; }
+    .state { padding: 30px 22px; color: var(--cp-text-muted); font-size: 14px; }
+    .state.error { color: var(--cp-danger); }
+    .demo { padding: 24px; background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; }
+    .demo-race { border-top: 1px solid var(--cp-border); }
+    .demo-race summary { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 12px; cursor: pointer; padding: 16px 0; list-style: none; }
+    .demo-race summary::-webkit-details-marker { display: none; }
+    .archive-date { color: var(--cp-text-muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+    .archive-name, .archive-info .meta { display: block; }
+    .archive-name { font-weight: 750; }
+    .archive-toggle { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--cp-border); border-radius: 10px; color: var(--cp-accent); }
+    .archive-toggle::before { content: "+"; }
+    .demo-race[open] .archive-toggle::before { content: "\2212"; }
+    .demo-race summary:hover .archive-name { color: var(--cp-accent); }
+    .demo-meta { margin: 0 0 12px; color: var(--cp-text-muted); font-size: 13px; }
+    .demo-meta a { color: var(--cp-accent); font-weight: 650; }
+    .table-scroll { overflow-x: auto; margin-bottom: 20px; }
+    .standings { border-collapse: collapse; width: 100%; font-size: 13px; text-align: left; }
+    .standings th, .standings td { padding: 8px; border-bottom: 1px solid var(--cp-border); white-space: nowrap; }
+    .standings th { color: var(--cp-text-muted); font-size: 11px; text-transform: uppercase; }
+    .standings td:nth-child(3) { min-width: 170px; }
+    footer { border-top: 1px solid var(--cp-border); padding: 24px 0 34px; color: var(--cp-text-muted); font-size: 13px; }
+    footer strong { display: block; margin-bottom: 4px; color: var(--cp-text); }
+    footer a { color: var(--cp-accent); }
+    @media (max-width: 960px) {
+      html { scroll-padding-top: 120px; }
+      .top { grid-template: "brand mascot" auto "tabs tabs" auto / minmax(0, 1fr) auto; gap: 4px 12px; padding-block: 8px 0; }
+      .race-tabs { justify-self: stretch; }
+    }
+    @media (max-width: 650px) {
+      .wrap { padding-inline: 12px; }
+      .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .search-panel, .demo { padding: 16px; }
+      .demo-race summary { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; }
+      .filters { flex-wrap: wrap; } .field { flex: 1 1 100%; } .date-field { max-width: none; flex: 1 1 55%; }
+      .section-heading { align-items: start; flex-wrap: wrap; } .race { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 16px; }
+      .race-date { grid-column: 1 / -1; } .race .place { grid-column: 1; } .race .badge { grid-column: 2; grid-row: 2 / 4; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pickle-frame" aria-hidden="true">
+    <svg class="frame-top" focusable="false">
+      <defs>
+        <linearGradient id="pickle-skin" x1="0%" y1="28%" x2="100%" y2="62%">
+          <stop stop-color="color-mix(in srgb, var(--cp-success) 72%, var(--cp-warning))"/>
+          <stop offset="36%" stop-color="var(--cp-success)"/>
+          <stop offset="100%" stop-color="color-mix(in srgb, var(--cp-success) 54%, light-dark(var(--cp-text), var(--cp-surface)))"/>
+        </linearGradient>
+        <pattern id="pickle-speckles" patternUnits="userSpaceOnUse" width="19" height="17">
+          <path d="M3 5h.2M12 2h.2M8 13h.2M16 10h.2" fill="none" stroke="light-dark(var(--cp-text), var(--cp-surface))" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+          <path d="M5 6h.2M10 14h.2M17 11h.2" fill="none" stroke="light-dark(var(--cp-surface), var(--cp-text))" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+        </pattern>
+        <path id="pickle-outline" d="M5-59c9-4 18 2 19 9 5 4 5 9 3 14 4 4 4 10 1 14 3 5 1 10-2 14 2 5 0 11-4 15 1 5-2 10-6 14 1 5-2 10-6 13-1 6-5 10-10 13-5 7-14 10-22 8-7-2-12-8-10-15-2-5 0-10 3-14-1-5 1-10 5-14-1-5 2-10 6-14-1-5 2-11 5-15-1-5 1-10 4-14-1-5 1-10 4-14 0-7 4-12 10-14Z"/>
+        <g id="pickle-fruit" stroke="none">
+          <path d="m11-58 2-8 6 2-2 8Z" fill="color-mix(in srgb, var(--cp-success) 60%, var(--cp-warning))"/>
+          <use href="#pickle-outline" fill="url(#pickle-skin)" stroke="light-dark(var(--cp-text), var(--cp-surface))" stroke-width="2"/>
+          <use href="#pickle-outline" fill="url(#pickle-speckles)"/>
+          <path d="M8-53C0-40-1-22-12-8m-3 10c-7 15-13 30-11 39" fill="none" stroke="light-dark(var(--cp-surface), var(--cp-text))" stroke-width="2.4" stroke-linecap="round" opacity=".44"/>
+        </g>
+        <g id="party-pickle" fill="none" stroke="var(--cp-hero-quiet)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-18 0q-19-4-27-23m0 0-5-6m5 6 2-8M22 2q20 8 31-7m0 0 7-5m-7 5 3-8"/>
+          <path d="M-21 45q-9 10-8 23M-2 47q11 13 24 6"/>
+          <path d="M-37 69h11m49-16 9-6" stroke-width="5"/>
+          <use href="#pickle-fruit"/>
+          <path d="M-9-28q19-7 38 0l-2 9q-7 9-17 0-10 8-17-1Z" fill="var(--cp-hero-base)" stroke="var(--cp-hero-rule)"/>
+          <path d="m-3-24 6-2m13 0 6 2" stroke-width="1.6"/>
+          <path d="M0-5q7 8 15-1" stroke="var(--cp-hero-base)" stroke-width="2"/>
+          <g transform="translate(11 -55) rotate(13)">
+            <path d="M-17 2 4-37 23 3q-21 6-40-1Z" fill="var(--cp-hero-base)" stroke="var(--cp-hero-rule)"/>
+            <path d="m-8-13 17-11m-22 20 28-10" stroke="var(--cp-success)" stroke-width="2"/>
+            <circle cx="4" cy="-37" r="3" fill="var(--cp-hero-ink)" stroke="none"/>
+          </g>
+        </g>
+        <pattern id="pickle-across" patternUnits="userSpaceOnUse" width="80" height="24">
+          <use href="#pickle-fruit" transform="translate(20 12) rotate(-76) scale(.14)"/>
+          <use href="#pickle-fruit" transform="translate(60 12) rotate(76) scale(.14)"/>
+        </pattern>
+        <pattern id="pickle-down" patternUnits="userSpaceOnUse" width="24" height="80">
+          <use href="#pickle-fruit" transform="translate(12 20) rotate(-12) scale(.14)"/>
+          <use href="#pickle-fruit" transform="translate(12 60) rotate(17) scale(.14)"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#pickle-across)"/>
+    </svg>
+    <svg class="frame-left" focusable="false"><rect width="100%" height="100%" fill="url(#pickle-down)"/></svg>
+    <svg class="frame-right" focusable="false"><rect width="100%" height="100%" fill="url(#pickle-down)"/></svg>
+    <svg class="frame-bottom" focusable="false"><rect width="100%" height="100%" fill="url(#pickle-across)"/></svg>
+  </div>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">PP</span>
+        <div><span class="brand-name">The Party Pickles</span><span class="brand-caption">Team race hub</span></div>
+      </div>
+      <div class="race-tabs" role="tablist" aria-label="Race hub sections">
+        <button class="race-tab" type="button" role="tab" id="tab-find-a-race" aria-controls="race-search" aria-selected="true">Find a race</button>
+        <button class="race-tab" type="button" role="tab" id="tab-race-archive" aria-controls="race-archive" aria-selected="false" tabindex="-1">Race Archive</button>
+        <button class="race-tab" type="button" role="tab" id="tab-timing-archive" aria-controls="timing-archive-panel" aria-selected="false" tabindex="-1">B2 on Live-Timing</button>
+        <button class="race-tab" type="button" role="tab" id="tab-on-the-mountain" aria-controls="on-the-mountain" aria-selected="false" tabindex="-1">On the Mountain</button>
+        <button class="race-tab" type="button" role="tab" id="tab-results-board" aria-controls="results-board" aria-selected="false" tabindex="-1">From the results board</button>
+      </div>
+      <div class="header-mascot">
+        <button class="header-pickle" type="button" data-pickle-fart aria-label="Play mascot fart sound" title="Play mascot fart sound">
+          <svg viewBox="-61 -99 124 173" aria-hidden="true" focusable="false"><use href="#party-pickle"/></svg>
+        </button>
+        <span class="header-pickle-status" role="status"></span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="team-heading">
+      <div class="wrap hero-layout">
+        <div>
+          <div class="eyebrow team-kicker"><span class="race-bib">B2</span> U14 girls &middot; Ontario</div>
+          <h1 id="team-heading">The Party<br> Pickles <span>of Craigleith</span></h1>
+          <p class="intro">Race listings and standings from Live-Timing and Alpine Points, in one place.</p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#race-archive">View race archive</a>
+            <a href="#race-search">Find a race</a>
+          </div>
+        </div>
+        <figure class="hero-scene">
+          <div class="scene-label" aria-hidden="true"><span>Team graphic</span><span>PP / B2</span></div>
+          <button class="pickle-reaction" type="button" data-pickle-fart aria-label="Play pickle fart sound">
+            <svg class="hero-art" viewBox="0 0 480 300" aria-hidden="true" focusable="false">
+              <circle cx="240" cy="146" r="117" fill="var(--cp-hero-base)" stroke="var(--cp-hero-rule)"/>
+              <circle cx="240" cy="146" r="106" fill="none" stroke="var(--cp-hero-rule)" stroke-dasharray="2 6"/>
+              <path d="M0 228 68 170l49 26 66-64 132 83 63-60 102 73v72H0Z" fill="var(--cp-hero-base)" opacity=".64"/>
+              <g fill="none" stroke="var(--cp-hero-rule)">
+                <path d="M-14 239c98-9 140-92 211-99s115 62 183 32 78-20 122-19"/>
+                <path d="M-14 259c100-11 150-94 219-100s112 65 187 35 81-23 110-22"/>
+                <path d="M-14 280c100-16 163-100 225-102s113 65 193 35 80-21 98-18"/>
+                <path d="M-14 301c103-21 171-102 235-103s108 65 195 36 81-22 86-19"/>
+                <path d="M48 54h40m-20-20v40m336 0h32m-16-16v32" opacity=".8"/>
+              </g>
+              <ellipse cx="234" cy="258" rx="65" ry="8" fill="var(--cp-hero-base)" opacity=".8"/>
+              <g class="pickle-dancer">
+                <use href="#party-pickle" transform="translate(242 154) rotate(-11) scale(1.35)"/>
+              </g>
+            </svg>
+          </button>
+          <figcaption>
+            <div><strong>The Pickle Shuffle</strong><span class="pickle-sound-status">Tap the pickle for sound</span></div>
+            <button class="dance-replay" type="button">Dance again</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap race-dashboard">
+      <p class="snapshot-note" id="snapshot-note" hidden><strong>Public test demo.</strong> Archived race links only. It does not retrieve live feeds or athlete standings.</p>
+      <section class="search-panel" id="race-search" role="tabpanel" aria-labelledby="tab-find-a-race" tabindex="0">
+        <h2>Find a race</h2>
+        <form class="filters" id="filters">
+          <div class="field"><label for="search">Search races or locations</label><input id="search" type="search" placeholder="Try a race name or ski club"></div>
+          <div class="field date-field"><label for="race-date">Live-Timing date</label><input id="race-date" type="date" required></div>
+          <button type="submit">Find races</button>
+        </form>
+        <p class="helper">Search applies across the tabs. Find races opens On the Mountain for the selected date. Ontario U14 girls’ B2 only; OCUP is excluded.</p>
+      </section>
+      <section class="demo" id="race-archive" role="tabpanel" aria-labelledby="tab-race-archive" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Race archive &middot; January–May 2026</div>
+            <h2 id="demo-heading">Ontario U14 girls’ B2 results</h2>
+            <p id="archive-summary">Open a race for its published standings. Events without an explicit bracket or Ontario label may be missed.</p>
+          </div>
+          <a class="source-link" href="https://alpinepoints.ca/results/historic/?s=2026" target="_blank" rel="noopener noreferrer">Alpine Points archive ↗</a>
+        </div>
+        <div id="archive-races" aria-live="polite"><p class="meta">Loading archived races…</p></div>
+      </section>
+      <section id="timing-archive-panel" role="tabpanel" aria-labelledby="tab-timing-archive" tabindex="0" hidden>
+        <div class="section-heading"><div><div class="eyebrow">January–May 2026 archive</div><h2 id="timing-archive-heading">B2 on Live-Timing</h2><p>Verified listings from the season search. A race can appear in both sources.</p></div><a class="source-link" href="https://www.live-timing.com/search.php?radioOption=option3&amp;text=U14+SCUP+B2&amp;season=2025" target="_blank" rel="noopener noreferrer">Search source ↗</a></div>
+        <div class="results" id="timing-archive"></div>
+      </section>
+      <section id="on-the-mountain" role="tabpanel" aria-labelledby="tab-on-the-mountain" tabindex="0" hidden>
+        <div class="section-heading"><div><div class="eyebrow">Race listings</div><h2 id="live-heading">On the Mountain</h2><p>Ontario U14 girls’ B2 races on Live-Timing for <time id="live-listing-date"></time>.</p></div><a class="source-link" href="https://live-timing.com/races.php" target="_blank" rel="noopener noreferrer">Live-Timing ↗</a></div>
+        <div class="results" id="live-results" aria-live="polite"><div class="state">Loading Live-Timing…</div></div>
+      </section>
+      <section id="results-board" role="tabpanel" aria-labelledby="tab-results-board" tabindex="0" hidden>
+        <div class="section-heading"><div><div class="eyebrow">Published results</div><h2 id="alpine-heading">From the results board</h2><p id="alpine-results-summary">Ontario U14 girls’ B2 results published by Alpine Points this season.</p></div><a class="source-link" href="https://alpinepoints.ca/results/" target="_blank" rel="noopener noreferrer">Alpine Points ↗</a></div>
+        <div class="results" id="alpine-results" aria-live="polite"><div class="state">Loading Alpine Points…</div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>The Party Pickles of Craigleith</strong>Race information belongs to its original providers. Listings may be incomplete or unofficial; check the source for the latest details.</div></footer>
+  <script id="public-archive-data" type="application/json">[{"date":"2026-02-08","name":"U14 SCup B2","venue":"Alpine Ski Club, ON","discipline":"GS","description":"(Terrain / Kombi)","codex":"NAT26.5292"},{"date":"2026-01-25","name":"U14 SCup B2","venue":"Craigleith Ski Club, ON","discipline":"SL","description":"","codex":"NAT26.5166"},{"date":"2026-01-18","name":"U14 SCup B2","venue":"Toronto Ski Club, ON","discipline":"SL","description":"(PSL)","codex":"NAT26.5165"}]</script>
+  <script>
+    const raceTablist = document.querySelector('.race-tabs');
+    const raceTabs = [...raceTablist.querySelectorAll('.race-tab')];
+    const hero = document.querySelector('.hero');
+
+    function racePanel(tab) {
+      return document.getElementById(tab.getAttribute('aria-controls'));
+    }
+
+    function showRaceTab(tab) {
+      for (const candidate of raceTabs) {
+        const selected = candidate === tab;
+        candidate.setAttribute('aria-selected', String(selected));
+        candidate.tabIndex = selected ? 0 : -1;
+        racePanel(candidate).hidden = !selected;
+      }
+      hero.hidden = tab !== raceTabs[0];
+      const { left, right } = tab.getBoundingClientRect();
+      const bounds = raceTablist.getBoundingClientRect();
+      raceTablist.scrollLeft += left < bounds.left ? left - bounds.left : Math.max(0, right - bounds.right);
+    }
+
+    function activateRaceTab(tab) {
+      const switching = tab.getAttribute('aria-selected') !== 'true';
+      const hash = `#${racePanel(tab).id}`;
+      if (location.hash !== hash) history.pushState(null, '', hash);
+      showRaceTab(tab);
+      if (switching) window.scrollTo(0, 0);
+      tab.focus({ preventScroll: true });
+    }
+
+    function showRaceTabFromLocation() {
+      const target = document.getElementById(location.hash.slice(1));
+      const panel = target?.closest('[role="tabpanel"]');
+      showRaceTab(raceTabs.find((tab) => racePanel(tab) === panel) || raceTabs[0]);
+    }
+
+    raceTablist.addEventListener('click', (event) => {
+      const tab = event.target.closest('.race-tab');
+      if (tab) activateRaceTab(tab);
+    });
+    raceTablist.addEventListener('keydown', (event) => {
+      const index = raceTabs.indexOf(event.target);
+      const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: raceTabs.length - 1 }[event.key];
+      if (index < 0 || next === undefined) return;
+      event.preventDefault();
+      activateRaceTab(raceTabs[(next + raceTabs.length) % raceTabs.length]);
+    });
+    document.querySelector('.hero-actions .primary-action').addEventListener('click', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      activateRaceTab(document.getElementById('tab-race-archive'));
+    });
+    window.addEventListener('popstate', showRaceTabFromLocation);
+    window.addEventListener('hashchange', showRaceTabFromLocation);
+    showRaceTabFromLocation();
+
+    const dancer = document.querySelector('.pickle-dancer');
+    const pickleSoundStatus = document.querySelector('.pickle-sound-status');
+    const headerPickleStatus = document.querySelector('.header-pickle-status');
+    let pickleAudio;
+    let pickleFartBuffer;
+    let pickleSoundPlaying = false;
+
+    function replayDance() {
+      const [dance] = dancer.getAnimations();
+      if (dance) {
+        dance.currentTime = 0;
+        dance.play();
+      }
+    }
+
+    function showPickleSoundStatus(message) {
+      pickleSoundStatus.textContent = message || 'Tap the pickle for sound';
+      headerPickleStatus.textContent = message;
+    }
+
+    async function playPickleFart() {
+      if (pickleSoundPlaying) return;
+      pickleSoundPlaying = true;
+      replayDance();
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) throw new Error('This browser does not support Web Audio.');
+        pickleAudio ??= new AudioContext();
+        await pickleAudio.resume();
+        if (!pickleFartBuffer) {
+          const response = await fetch('./pickle-fart.mp3');
+          if (!response.ok) throw new Error('Could not load the pickle recording.');
+          pickleFartBuffer = await pickleAudio.decodeAudioData(await response.arrayBuffer());
+        }
+        const recording = pickleAudio.createBufferSource();
+        const level = pickleAudio.createGain();
+        recording.buffer = pickleFartBuffer;
+        level.gain.value = .25;
+        recording.connect(level);
+        level.connect(pickleAudio.destination);
+        showPickleSoundStatus('Pfft!');
+        recording.addEventListener('ended', () => {
+          recording.disconnect();
+          level.disconnect();
+          pickleSoundPlaying = false;
+          showPickleSoundStatus('');
+        }, { once: true });
+        recording.start();
+      } catch (error) {
+        pickleSoundPlaying = false;
+        showPickleSoundStatus('Could not play the pickle sound.');
+        console.error('Could not play the pickle sound:', error);
+      }
+    }
+
+    document.querySelector('.dance-replay').addEventListener('click', replayDance);
+    for (const button of document.querySelectorAll('[data-pickle-fart]')) {
+      button.addEventListener('click', playPickleFart);
+    }
+
+    const dateInput = document.querySelector('#race-date');
+    const liveListingDate = document.querySelector('#live-listing-date');
+    const searchInput = document.querySelector('#search');
+    const groups = {
+      live: { element: document.querySelector('#live-results'), races: null },
+      alpine: { element: document.querySelector('#alpine-results'), races: null }
+    };
+    let archiveRaces = null;
+    const publicArchive = JSON.parse(document.getElementById('public-archive-data').textContent);
+    const timingArchive = [
+      { date: '2026-01-18', name: 'U14 SCUP B2', location: 'Blue Mountain (TSC)', discipline: 'Slalom', url: 'https://www.live-timing.com/race2.php?r=299117' }
+    ];
+    if (publicArchive) {
+      document.getElementById('snapshot-note').hidden = false;
+      document.getElementById('archive-summary').textContent = 'Open a race to find its original results link.';
+      document.getElementById('alpine-results-summary').textContent = 'Ontario U14 girls’ B2 links from the 2025–26 Alpine Points archive.';
+      dateInput.value = timingArchive[0].date;
+    } else {
+      const today = new Date();
+      dateInput.value = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+    }
+
+    function decode(text) {
+      const textarea = document.createElement('textarea');
+      textarea.innerHTML = text || '';
+      return textarea.value;
+    }
+    function text(tag, value, className) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = decode(value);
+      return element;
+    }
+    function showState(group, message, error = false) {
+      group.element.replaceChildren(text('div', message, error ? 'state error' : 'state'));
+    }
+    function externalLink(label, url) {
+      const link = text('a', label);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return link;
+    }
+    function alpineResultUrl(codex) {
+      return `https://results.alpinecalendar.ca/xml/${codex}`;
+    }
+    function xmlText(element, selector) {
+      return element.querySelector(selector)?.textContent?.trim() || '';
+    }
+    async function loadArchive(details, target, race) {
+      target.replaceChildren(text('p', 'Loading results from Alpine Points…', 'meta'));
+      try {
+        const response = await fetch(`/api/archive?codex=${encodeURIComponent(race.codex)}`);
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error || 'Unable to load results.');
+        }
+        const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+        const rows = [...xml.querySelectorAll('AL_ranked, AL_notranked')];
+        if (xml.querySelector('parsererror') || !xml.querySelector('Fisresults') || !rows.length) {
+          throw new Error('The archived result is empty or has an unexpected format.');
+        }
+        const table = document.createElement('table');
+        table.className = 'standings';
+        const head = document.createElement('thead');
+        const header = document.createElement('tr');
+        for (const label of ['Rank / status', 'Bib', 'Athlete', 'Club', 'Run 1', 'Run 2', 'Total']) header.append(text('th', label));
+        head.append(header);
+        const body = document.createElement('tbody');
+        for (const result of rows) {
+          const competitor = result.querySelector('Competitor');
+          if (!competitor) throw new Error('An archived result is missing competitor details.');
+          const rank = xmlText(result, 'Rank') || result.getAttribute('Status') || 'Unranked';
+          const athlete = [xmlText(competitor, 'Lastname'), xmlText(competitor, 'Firstname')].filter(Boolean).join(', ');
+          const club = xmlText(competitor, 'Clubname') || xmlText(competitor, 'Nation');
+          const values = [rank, xmlText(result, 'Bib'), athlete, club, xmlText(result, 'Timerun1'), xmlText(result, 'Timerun2'), xmlText(result, 'Totaltime')];
+          const row = document.createElement('tr');
+          for (const value of values) row.append(text('td', value || '—'));
+          body.append(row);
+        }
+        table.append(head, body);
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-scroll';
+        wrapper.append(table);
+        target.replaceChildren(wrapper);
+        details.dataset.loaded = 'true';
+      } catch (error) {
+        target.replaceChildren(text('p', `${error.message} Close and reopen to retry, or use the Alpine Points link.`, 'state error'));
+      }
+    }
+    const archiveElement = document.querySelector('#archive-races');
+    const timingArchiveElement = document.querySelector('#timing-archive');
+    const archiveDateFormat = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    function renderArchives() {
+      const query = searchInput.value.trim().toLowerCase();
+      if (archiveRaces) {
+        const matches = archiveRaces.filter((race) => [race.date, race.dateLabel, race.name, race.venue, race.discipline, race.description, race.codex].some((value) => decode(value).toLowerCase().includes(query)));
+        const count = text('p', `${matches.length} matching Alpine Points result${matches.length === 1 ? '' : 's'}.`, 'meta');
+        const items = matches.map((race) => {
+          const details = document.createElement('details');
+          details.className = 'demo-race';
+          const summary = document.createElement('summary');
+          const date = text('time', race.dateLabel, 'archive-date');
+          date.dateTime = race.date;
+          const info = text('span', '', 'archive-info');
+          info.append(text('span', race.name, 'archive-name'), text('span', `${race.venue} · ${race.discipline}${race.description ? ` ${race.description}` : ''}`, 'meta'));
+          const toggle = text('span', '', 'archive-toggle');
+          toggle.setAttribute('aria-hidden', 'true');
+          summary.append(date, info, toggle);
+          const sources = document.createElement('p');
+          sources.className = 'demo-meta';
+          sources.append(document.createTextNode(`${race.codex} · `), externalLink('Alpine Points results ↗', alpineResultUrl(race.codex)));
+          if (race.codex === 'NAT26.5165') sources.append(document.createTextNode(' · '), externalLink('Live-Timing race ↗', timingArchive[0].url));
+          if (/\bU(?:16|18|19|21|30)\b/i.test(race.name)) sources.append(document.createTextNode(' · Mixed-age event: full results may include other age groups'));
+          details.append(summary, sources);
+          if (!publicArchive) {
+            const target = document.createElement('div');
+            details.append(target);
+            details.addEventListener('toggle', () => {
+              if (details.open && details.dataset.loaded !== 'true') loadArchive(details, target, race);
+            });
+          }
+          return details;
+        });
+        archiveElement.replaceChildren(count, ...items);
+      }
+      const matchingTiming = timingArchive.filter((race) => [race.date, race.name, race.location, race.discipline].some((value) => value.toLowerCase().includes(query)));
+      const rows = matchingTiming.map((race) => {
+        const row = document.createElement('article');
+        row.className = 'race';
+        const title = document.createElement('div');
+        title.append(externalLink(race.name, race.url), text('div', `${race.discipline} · Women`, 'meta'));
+        row.append(text('div', race.date, 'race-date'), title, text('div', race.location, 'meta place'), text('span', 'LIVE-TIMING', 'badge'));
+        return row;
+      });
+      timingArchiveElement.replaceChildren(...(rows.length ? rows : [text('div', 'No matching Live-Timing listings found.', 'state')]));
+    }
+    async function loadArchiveIndex() {
+      try {
+        let races = publicArchive;
+        if (!races) {
+          const response = await fetch('/api/archive-index');
+          if (!response.ok) throw new Error('Could not load the Alpine Points archive.');
+          ({ races } = await response.json());
+        }
+        if (!Array.isArray(races)) throw new Error('Unexpected Alpine Points archive response.');
+        archiveRaces = races.map((race) => ({ ...race, dateLabel: archiveDateFormat.format(new Date(`${race.date}T00:00:00Z`)) }));
+        renderArchives();
+      } catch (error) {
+        archiveRaces = null;
+        archiveElement.replaceChildren(text('p', `${error.message} Check the source link or reload to retry.`, 'state error'));
+      }
+    }
+    function render(group) {
+      if (!group.races) return;
+      const query = searchInput.value.trim().toLowerCase();
+      const races = group.races.filter((race) => [race.name, race.location, race.discipline, race.category, race.codex].some((value) => decode(value).toLowerCase().includes(query)));
+      if (!races.length) {
+        showState(group, query ? 'No matching Ontario U14 B2 races. Try a different search.' : 'No Ontario U14 girls’ B2 races listed for this period.');
+        return;
+      }
+      const rows = races.map((race) => {
+        const row = document.createElement('article');
+        row.className = 'race';
+        const date = text('div', race.date, 'race-date');
+        const name = text('a', race.name, 'race-link');
+        name.href = race.url;
+        name.target = '_blank';
+        name.rel = 'noopener noreferrer';
+        const details = text('div', [race.discipline, race.category, race.codex].filter(Boolean).join(' · '), 'meta');
+        const title = document.createElement('div');
+        title.append(name, details);
+        const place = text('div', race.location, 'meta place');
+        const badge = text('span', group === groups.live ? 'LIVE-TIMING' : 'ALPINE POINTS', 'badge');
+        row.append(date, title, place, badge);
+        return row;
+      });
+      group.element.replaceChildren(...rows);
+    }
+    let liveRequest = 0;
+    async function load(group, url) {
+      const requestId = group === groups.live ? ++liveRequest : 0;
+      group.races = null;
+      showState(group, 'Loading source…');
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not load this source.');
+        if (group === groups.live && requestId !== liveRequest) return;
+        group.races = data.races;
+        render(group);
+      } catch (error) {
+        if (group === groups.live && requestId !== liveRequest) return;
+        showState(group, `${error.message} Check the original source or try again.`, true);
+      }
+    }
+    function loadLiveRaces() {
+      const date = dateInput.value;
+      liveListingDate.dateTime = date;
+      liveListingDate.textContent = date;
+      if (publicArchive) {
+        groups.live.races = timingArchive.filter((race) => race.date === date).map((race) => ({ ...race, category: 'Women' }));
+        render(groups.live);
+      } else {
+        load(groups.live, `/api/live?date=${encodeURIComponent(date)}`);
+      }
+    }
+    function loadAlpineRaces() {
+      if (publicArchive) {
+        groups.alpine.races = publicArchive.map((race) => ({ ...race, location: race.venue, url: alpineResultUrl(race.codex) }));
+        render(groups.alpine);
+      } else {
+        load(groups.alpine, '/api/alpine');
+      }
+    }
+    document.querySelector('#filters').addEventListener('submit', (event) => {
+      event.preventDefault();
+      activateRaceTab(document.getElementById('tab-on-the-mountain'));
+      loadLiveRaces();
+      loadAlpineRaces();
+    });
+    searchInput.addEventListener('input', () => {
+      Object.values(groups).forEach(render);
+      renderArchives();
+    });
+    renderArchives();
+    loadArchiveIndex();
+    loadLiveRaces();
+    loadAlpineRaces();
+  </script>
+</body>
+</html>
